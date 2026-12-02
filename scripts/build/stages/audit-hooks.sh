@@ -22,15 +22,15 @@ for tree in kernel_baseline kernel_experiment; do
     "$tree/KernelSU/kernel/feature/mount_hide.c"
   python3 "$BUILD_ROOT/scripts/test-manager-crown.py" \
     "$tree/KernelSU/kernel/manager/throne_tracker.c"
-  grep -Fq 'DECLARE(__u32, KERNEL_SU_UAPI_VERSION, 6);' \
+  grep -Fq '#define KERNEL_SU_UAPI_VERSION 6' \
     "$tree/KernelSU/kernel/include/uapi/supercall.h"
-  grep -Fq "DECLARE(__u32, KSU_IOCTL_EXTENSION," \
+  grep -Fq "#define KSU_IOCTL_EXTENSION" \
     "$tree/KernelSU/kernel/include/uapi/extension.h"
   grep -Fq ".handler = do_extension," \
     "$tree/KernelSU/kernel/supercall/dispatch.c"
   grep -Fq "ksu_extension_dynamic_manager_io" \
     "$tree/KernelSU/kernel/extension/dynamic_manager.c"
-  grep -Fq 'DECLARE(__u32, EVENT_SERVICES, 4);' \
+  grep -Fq '#define EVENT_SERVICES 4' \
     "$tree/KernelSU/kernel/include/uapi/supercall.h"
   require_one_call "$tree/fs/exec.c" \
     'ksu_handle_execveat(&fd'

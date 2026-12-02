@@ -24,12 +24,14 @@ if test "$ENABLE_SUSFS" = "true"; then
 block/ioprio.c
 fs/Makefile
 fs/exec.c
+fs/namei.c
 fs/namespace.c
 fs/notify/fdinfo.c
 fs/open.c
 fs/proc/fd.c
 fs/proc_namespace.c
 fs/read_write.c
+fs/readdir.c
 fs/stat.c
 fs/statfs.c
 fs/susfs.c
@@ -88,17 +90,10 @@ diff -u "$BUILD_TEMP/baseline-hook-files.expected" \
   "$BUILD_TEMP/baseline-hook-files.from-patch"
 
 cat > "$BUILD_TEMP/sukisu-compat-files.expected" <<'EOF'
-kernel/Makefile
-kernel/extension/cpu_spoof.c
 kernel/extension/dynamic_sig_fallback.c
-kernel/extension/kpm/kpm.c
-kernel/kernel_compat.h
-kernel/kernel_includes.h
-kernel/ksu_main.c
-kernel/manager/pkg_observer.c
-kernel/policy/feature.c
-kernel/selinux/rules.c
-kernel/selinux/sepolicy.c
+kernel/kbuild-config/version.mk
+kernel/runtime/ksud.h
+kernel/runtime/ksud_integration.c
 EOF
 sed -i 's/^          //' \
   "$BUILD_TEMP/sukisu-compat-files.expected"
@@ -112,10 +107,9 @@ diff -u "$BUILD_TEMP/sukisu-compat-files.expected" \
 if test "$ENABLE_SELINUX_HIDE" = "true"; then
   cat > "$BUILD_TEMP/selinux-hide-sukisu-files.expected" <<'EOF'
 kernel/Kconfig
+kernel/core/unity.h
 kernel/feature/selinux_hide.c
-kernel/feature/selinux_hide.h
-kernel/ksu_main.c
-kernel/runtime/ksud.c
+kernel/runtime/boot_event.c
 kernel/selinux/rules.c
 kernel/selinux/sepolicy.c
 kernel/selinux/sepolicy.h
