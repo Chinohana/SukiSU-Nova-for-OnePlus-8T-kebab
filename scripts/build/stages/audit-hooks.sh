@@ -57,9 +57,9 @@ if test "$ENABLE_SUSFS" = "true"; then
     'struct filename **filename, int *flags'
 
   grep -Fq \
-    'int ksu_handle_faccessat(int *dfd, struct filename **filename, int *mode,' \
-    kernel_experiment/KernelSU/kernel/feature/sucompat.h
+    'int ksu_handle_faccessat(int *dfd, struct filename **filename_ptr, int *mode,' \
+    kernel_experiment/KernelSU/kernel/feature/sucompat.c
   grep -Fq \
-    'int ksu_handle_stat(int *dfd, struct filename **filename, int *flags);' \
-    kernel_experiment/KernelSU/kernel/feature/sucompat.h
+    'int ksu_handle_stat(int *dfd, struct filename **filename_ptr, int *flags)' \
+    kernel_experiment/KernelSU/kernel/feature/sucompat.c
 fi
