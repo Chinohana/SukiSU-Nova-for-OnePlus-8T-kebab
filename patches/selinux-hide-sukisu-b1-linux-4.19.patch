@@ -48,7 +48,7 @@ index 2ba02ef0..da9e4bf4 100644
  
  // selinux_setprocattr handler
  static __always_inline int ksu_hide_setprocattr_inline(const char *name, void *value, size_t size)
-@@ -127,6 +131,225 @@ static __always_inline int ksu_hide_setxattr_inline(const char *name, void *valu
+@@ -127,6 +131,226 @@ static __always_inline int ksu_hide_setxattr_inline(const char *name, void *valu
  	return 0;
  }
  
@@ -225,6 +225,7 @@ index 2ba02ef0..da9e4bf4 100644
 +
 +void __init ksu_selinux_hide_init(void)
 +{
++    ksu_selinux_hide_alloc_hazptr_slot();
 +    if (ksu_register_feature_handler(&selinux_hide_handler)) {
 +        pr_err("Failed to register selinux_hide feature handler\n");
 +    }
@@ -274,7 +275,7 @@ index 2ba02ef0..da9e4bf4 100644
  // selinux_transaction_write hijack
  static ssize_t (*selinux_transaction_write_fn)(struct file *file, const char __user *buf, size_t size, loff_t *pos) __read_mostly = nullptr;
  static __nocfi ssize_t ksu_selinux_transaction_write(struct file *file, const char __user *buf, size_t size, loff_t *pos)
-@@ -638,3 +861,5 @@ void __exit ksu_selinux_hide_exit()
+@@ -638,3 +862,5 @@ void __exit ksu_selinux_hide_exit()
  	ksu_unregister_feature_handler(KSU_FEATURE_SELINUX_HIDE);
  }
  
@@ -309,7 +310,22 @@ diff --git a/kernel/selinux/rules.c b/kernel/selinux/rules.c
 index e625226b..c4e525fc 100644
 --- a/kernel/selinux/rules.c
 +++ b/kernel/selinux/rules.c
-@@ -634,6 +634,19 @@ out_unlock:
+@@ -160,11 +160,12 @@ static void ksu_resolve_policy_api(void)
+ 		return;
+ 
+ 	ksu_policy_api_resolved = true;
+-#if KSU_POLICY_DIRECT_API
++/* Bind built-in functions through the compiler so Clang CFI gets valid targets. */
++#if defined(CONFIG_KSU_SELINUX_HIDE_4_19) || KSU_POLICY_DIRECT_API
+ 	ksu_read_policy_fn = security_read_policy;
+ 	ksu_load_policy_fn = security_load_policy;
+ 	ksu_policydb_read_fn = policydb_read;
+ 	ksu_policydb_write_fn = policydb_write;
+ 	ksu_policydb_destroy_fn = policydb_destroy;
+-	pr_info("sepolicy: using direct built-in policy API (no kallsyms)\n");
++	pr_info("sepolicy: using direct built-in policy API\n");
+ #else
+@@ -634,6 +635,19 @@ out_unlock:
  		return;
  	}
  
