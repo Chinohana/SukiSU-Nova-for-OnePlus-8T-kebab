@@ -52,9 +52,9 @@ for file in kernel/sys.c block/ioprio.c; do
   test "$calls" -eq 2
 done
 grep -Fq 'case CMD_SUSFS_SET_PRIORITY_UID_FILTER:' \
-  kernel_experiment/KernelSU/kernel/supercall/dispatch.c
+  kernel_experiment/KernelSU/kernel/supercall/supercall.c
 grep -Fq 'susfs_set_priority_uid_filter(arg);' \
-  kernel_experiment/KernelSU/kernel/supercall/dispatch.c
+  kernel_experiment/KernelSU/kernel/supercall/supercall.c
 grep -Fq 'susfs_parse_priority_app_strings();' \
   kernel_experiment/KernelSU/kernel/manager/pkg_observer.c
 grep -Fq 'susfs_sus_kstat_spoof_proc_fd_seq_show' kernel_experiment/fs/proc/fd.c

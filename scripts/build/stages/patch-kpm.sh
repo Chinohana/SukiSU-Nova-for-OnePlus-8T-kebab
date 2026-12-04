@@ -7,6 +7,12 @@ git -C "$source_dir" fetch --no-tags --depth=1 "$KERNELPATCH_REPOSITORY" "$KERNE
 git -C "$source_dir" checkout --detach FETCH_HEAD
 test "$(git -C "$source_dir" rev-parse HEAD)" = "$KERNELPATCH_COMMIT"
 
+return_patch=patches/kernelpatch-arm64-paging-return.patch
+git -C "$source_dir" apply --check --whitespace=error-all "$BUILD_ROOT/$return_patch"
+git -C "$source_dir" apply --whitespace=error-all "$BUILD_ROOT/$return_patch"
+git -C "$source_dir" diff --check
+sha256sum "$return_patch" >> audit/patches.sha256
+
 sukisu_header=kernel_experiment/drivers/kernelsu/extension/kpm/bridge.h
 kernelpatch_header="$source_dir/kernel/patch/sukisu/supercall.h"
 for definition in SUKISU_KPM_ABI_VERSION SUKISU_KPM_SUPERCALL_MAGIC SUKISU_KPM_SUPERCALL_MAGIC2 SUKISU_KPM_SUPERCALL_MAGIC3; do

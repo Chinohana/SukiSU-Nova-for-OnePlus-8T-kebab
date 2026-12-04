@@ -53,7 +53,7 @@ configure_tree() {
      test "$ENABLE_SUSFS" != "true"; then
     scripts/config --file "$out/.config" -d KSU_SUSFS
   else
-    scripts/config --file "$out/.config" -e KSU_SUSFS
+    scripts/config --file "$out/.config" -e KSU_SUSFS -e KSU_SUSFS_INLINE_HOOK
     scripts/config --file "$out/.config" -e KSU_SUSFS_ENABLE_LOG
     if test "$profile" = minimal-mount ||
        test "$profile" = extended-stat ||
@@ -154,6 +154,7 @@ verify_susfs_profile() {
       exit 1
       ;;
   esac
+  echo CONFIG_KSU_SUSFS_INLINE_HOOK >> "$expected"
   LC_ALL=C sort -o "$expected" "$expected"
   sed -n \
     's/^\(CONFIG_KSU_SUSFS\(_[A-Z0-9_]*\)\?\)=y$/\1/p' \

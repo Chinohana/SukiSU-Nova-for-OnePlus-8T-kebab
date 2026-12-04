@@ -22,8 +22,9 @@ def main():
     parser.add_argument('--cc', default='cc')
     args = parser.parse_args()
     source = args.source.read_text()
-    constants = '\n'.join(line for line in source.splitlines()
-                          if line.startswith('#define SUSFS_PRIORITY_UID_FILTER_'))
+    definitions = (args.source.parent.parent / 'include/linux/susfs_def.h').read_text()
+    constants = '\n'.join(line for line in definitions.splitlines()
+                          if line.startswith('#define SUSFS_UID_FILTER_'))
     prefix = r'''
 #include <assert.h>
 #include <stdbool.h>
@@ -82,7 +83,7 @@ static int kstrtou32(const char *str, int base, u32 *out) {
 '''
     state = r'''
 struct susfs_priority_uid_filter_bitmap {
-    unsigned long bits[SUSFS_PRIORITY_UID_FILTER_BITMAP_LEN];
+    unsigned long bits[SUSFS_UID_FILTER_BITMAP_LEN];
 };
 static struct susfs_priority_uid_filter_bitmap *priority_uid_filter_bitmap;
 '''

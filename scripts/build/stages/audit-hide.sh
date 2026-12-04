@@ -2,10 +2,10 @@
 set -euo pipefail
 
 ksu_dir=kernel_experiment/KernelSU/kernel
-test "$(grep -Fc 'ksu_selinux_hide_init();' "$ksu_dir/ksu_main.c")" = 1
-test "$(grep -Fc 'ksu_selinux_hide_handle_post_fs_data();' "$ksu_dir/runtime/ksud.c")" = 1
-test "$(grep -Fc 'ksu_selinux_hide_handle_second_stage();' "$ksu_dir/runtime/ksud.c")" = 2
-test "$(grep -Fc 'ksu_selinux_hide_drop_backup_if_unused();' "$ksu_dir/runtime/ksud.c")" = 1
+test "$(grep -Fc 'ksu_selinux_hide_init();' "$ksu_dir/core/boot.c")" = 1
+test "$(grep -Fc 'ksu_selinux_hide_handle_post_fs_data();' "$ksu_dir/runtime/boot_event.c")" = 1
+test "$(grep -Fc 'ksu_selinux_hide_handle_second_stage();' "$ksu_dir/runtime/ksud_integration.c")" = 1
+test "$(grep -Fc 'ksu_selinux_hide_drop_backup_if_unused();' "$ksu_dir/runtime/boot_event.c")" = 1
 
 grep -Fq 'fake_state.ss = backup_selinux_ss;' \
   "$ksu_dir/feature/selinux_hide.c"
@@ -19,7 +19,7 @@ grep -Fq 'selinux_hide: queued for the next boot' \
   "$ksu_dir/feature/selinux_hide.c"
 grep -Fq 'read_lock(&old_ss->policy_rwlock);' \
   "$ksu_dir/selinux/sepolicy.c"
-grep -Fq 'snapshot->latest_granting == selinux_state.ss->latest_granting' \
+grep -Fq 'snapshot->latest_granting == generation' \
   "$ksu_dir/selinux/rules.c"
 
 if sed -n '/#if LINUX_VERSION_CODE < KERNEL_VERSION(5, 10, 0)/,/#else/p' \
@@ -38,7 +38,7 @@ done
 grep -Fq 'READ_ONCE(ksu_selinux_hide_running)' \
   kernel_experiment/security/selinux/selinuxfs.c
 
-sed -n '/^#else \/\* Linux 4.19 \*\//,$p' \
+sed -n '/^#ifdef CONFIG_KSU_SELINUX_HIDE_4_19$/,/^static ssize_t (\*selinux_transaction_write_fn)/p' \
   "$ksu_dir/feature/selinux_hide.c" > "$BUILD_TEMP/selinux-hide-4.19.c"
 if grep -Eq 'kprobe|patch_text|find_kernel_symbol' \
     "$BUILD_TEMP/selinux-hide-4.19.c" \
