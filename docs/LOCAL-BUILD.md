@@ -114,7 +114,9 @@ python3 scripts/release/local.py stage --candidate <完整配置运行目录> --
 
 发布前再次核验全部证据。目录包含一个完整功能安装包、SUSFS 工具、配置、System.map、来源记录、本地验收、真机记录、完整配置摘要与 `SHA256SUMS`。摘要沿用 `matrix-summary.json` 文件名，只记录这一个配置。通过 `.partial` 目录校验后再转为正式目录，已有目录不会被覆盖。
 
-上传 GitHub Releases 时默认也只提供这个完整功能版。单独提供安装 ZIP 和校验清单，可另附完整交付归档；归档包含同一套产物，不是另一种配置。tag 指向实际 builder commit，说明附件用途和实际完成的验证。`stage` 不会上传、创建 tag 或操作手机；发布决定不能补写真机结果。
+GitHub Release 只手动上传一个已验收的内核安装 ZIP。正文在下载链接下方写完整 SHA-256，校验清单、完整归档、SUSFS 工具和验收记录留在本地发布目录。Manager 在正文注明配套版本和上游发布方，并链接上游原版 APK。旧版直链失效时，链接对应的上游构建记录和上游下载页，并注明下载页会滚动更新。
+
+tag 指向实际 builder commit，正文写明已完成的验证。`stage` 只生成本地发布目录。
 
 ## 需要特定配置时
 

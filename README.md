@@ -11,13 +11,13 @@
 | 设备 | OnePlus 8T，代号 kebab；已测试 KB2000 |
 | 系统 | LineageOS 24.0，Android 17 |
 | 内核 | LineageOS 4.19 |
-| 源码固定版本 | SukiSU Nova builtin，驱动版本 35095，SUSFS v2.4.0 |
+| 源码固定版本 | SukiSU Nova builtin，驱动版本 35136，SUSFS v2.4.0 |
 | 编译器 | Android Clang r614150，构建 16836431 |
-| 当前正式版 | [v2026.11.25-ksu35095-kpm](https://github.com/Chinohana/SukiSU-Nova-for-OnePlus-8T-kebab/releases/tag/v2026.11.25-ksu35095-kpm) |
+| 当前正式版 | [v2026.12.05-ksu35136-kpm](https://github.com/Chinohana/SukiSU-Nova-for-OnePlus-8T-kebab/releases/tag/v2026.12.05-ksu35136-kpm) |
 
 2026 年 11 月 16 日的 Nova 30000 发行版通过本地构建和 15 项真机检查。构建输入和产物哈希见[上游同步记录](docs/UPSTREAMS-20261116.md)。该发行版关闭 KPM。
 
-35095 完整版通过本地构建和 16 项真机检查，包括 KPM 模块加载和卸载。源码与 Manager 版本见[2026-11-25 上游同步记录](docs/UPSTREAMS-20261125.md)。
+35136 完整版通过本地构建和 16 项真机检查，包括 KPM 模块加载和卸载。源码与 Manager 版本见[2026-12-04 上游同步记录](docs/UPSTREAMS-20261204.md)。
 
 ## KPM
 
@@ -27,7 +27,7 @@ SukiSU 41176 KPM 内核已在 KB2000 上验证。hello 模块连续 25 次加载
 
 ## 下载与安装
 
-在 [Release 页面](https://github.com/Chinohana/SukiSU-Nova-for-OnePlus-8T-kebab/releases/latest)获取内核 ZIP、校验值和配套 Manager。用 PowerShell 计算 ZIP 的 SHA-256，与对应发布说明核对。
+从 [Release 页面](https://github.com/Chinohana/SukiSU-Nova-for-OnePlus-8T-kebab/releases/latest)下载内核 ZIP，配套 Manager 从发布说明中的上游链接获取。用 PowerShell 计算 ZIP 的 SHA-256，与发布说明中的校验值核对。
 
 ```powershell
 Get-FileHash -Algorithm SHA256 -LiteralPath '.\下载的内核包.zip'
