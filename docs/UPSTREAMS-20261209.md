@@ -14,6 +14,6 @@ SUSFS `gki-android14-6.1` 参考从 `662d50f09ab71ff570279ee8869460b703b74ed3` �
 
 本次沿用 Android Clang 23.0.1（`r614150`，构建 `16836431`）。在 OnePlus 8T 上，同一套 SukiSU KernelPatch 0.14.0 发布附件配合 Clang 23 内核能进入系统，配合 Clang 24 内核时卡在启动画面。[启动记录](https://github.com/bmax121/KernelPatch/issues/362)
 
-构建时校验 [0.14.0 发布页](https://github.com/SukiSU-Nova/SukiSU_KernelPatch_patch/releases/tag/0.14.0) 的 `kpimg` 和 `kptools-linux` 两个文件的 SHA-256。`KERNELPATCH_COMMIT` 指向发布标签，用于核对 KPM 接口头文件。附件的实际构建提交尚未确认。
+构建时校验 [0.14.0 发布页](https://github.com/SukiSU-Nova/SukiSU_KernelPatch_patch/releases/tag/0.14.0) 的 `kpimg` 和 `kptools-linux` 两个文件的 SHA-256。发布标签的头文件声明 ABI 1，发布附件 `kpimg` 在偏移 `0x1f24c` 检查 ABI 2。`KERNELPATCH_COMMIT` 指向 ABI 2 的接口参考提交 `1c5b608`。附件的实际构建提交尚未确认。
 
 LineageOS `lineage-24.0`、AnyKernel3 和 SM8250 参考分支头均与现有 pin 一致。

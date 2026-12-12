@@ -103,6 +103,7 @@ fi
     echo "kpm=y"
     echo "kernelpatch_repository=$KERNELPATCH_REPOSITORY"
     echo "kernelpatch_commit=$KERNELPATCH_COMMIT"
+    echo "kernelpatch_commit_role=abi_reference"
     echo "kernelpatch_release=$KERNELPATCH_RELEASE"
     echo "kpimg_sha256=$KPIMG_SHA256"
     echo "kptools_sha256=$KPTOOLS_SHA256"
