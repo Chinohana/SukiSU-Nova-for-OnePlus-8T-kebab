@@ -112,14 +112,8 @@ def preflight(args):
     clang_build = f"Android ({p['CLANG_BUILD_NUMBER']}, based on {p['CLANG_REVISION'].removeprefix('clang-')})"
     if clang_build not in clang_version:
         raise ValueError(f'Clang version does not match pins: expected {clang_build}')
-    if args.enable_kpm:
-        if not shutil.which('gcc'):
-            raise ValueError('Missing KPM dependency: gcc')
-        kpm_bin = args.workspace / 'toolchains' / p['KERNELPATCH_TOOLCHAIN'] / 'bin'
-        for tool in ('gcc', 'ld', 'objcopy'):
-            path = kpm_bin / f'aarch64-none-elf-{tool}'
-            if not os.access(path, os.X_OK):
-                raise ValueError(f'Missing KernelPatch toolchain executable: {path}')
+    if args.enable_kpm and not shutil.which('curl'):
+        raise ValueError('Missing KPM dependency: curl')
     if args.enable_susfs == 'true':
         if not os.access(args.ndk / 'ndk-build', os.X_OK):
             raise ValueError('Missing Linux NDK')
@@ -215,9 +209,6 @@ def build(args):
                'ANDROID_NDK_ROOT': str(args.ndk), 'USE_INCREMENTAL': args.use_incremental,
                'BUILD_OBJECT_CACHE': str(args.object_cache_dir),
                'BUILD_LTO_CACHE': str(args.lto_cache_dir)}
-        if args.enable_kpm:
-            env['KERNELPATCH_CROSS_PREFIX'] = str(args.workspace / 'toolchains' / p['KERNELPATCH_TOOLCHAIN']
-                                                 / 'bin/aarch64-none-elf-')
         # Actions variables from a parent shell must not change local execution.
         env = {k: v for k, v in env.items() if not k.startswith('GITHUB_')}
         for name in ('INCREMENTAL_ACTIVE', 'COMPILE_TREE', 'COMPILE_OUT', 'BUILD_LD', 'REAL_LD', 'THINLTO_CACHE_DIR'):

@@ -91,6 +91,7 @@ diff -u "$BUILD_TEMP/baseline-hook-files.expected" \
 
 cat > "$BUILD_TEMP/sukisu-compat-files.expected" <<'EOF'
 kernel/extension/dynamic_sig_fallback.c
+kernel/feature/sucompat.c
 kernel/kbuild-config/version.mk
 kernel/runtime/ksud.h
 kernel/runtime/ksud_integration.c

@@ -15,7 +15,13 @@ fi
 require_symbol() {
   grep -Eq "[[:space:]]${1}$" "$out/System.map"
 }
-for symbol in kernelsu_init ksu_handle_execveat ksu_handle_faccessat ksu_handle_vfs_read ksu_handle_stat ksu_handle_sys_reboot; do
+# ThinLTO can append a linkage hash to the init function. Match the text
+# symbol itself so a CFI jump-table entry cannot satisfy this check.
+grep -Eq '^[[:xdigit:]]+[[:space:]]+[tT][[:space:]]+kernelsu_init(\.[[:xdigit:]]{32})?$' "$out/System.map" || {
+  echo '::error::No kernelsu_init implementation found in System.map.'
+  exit 1
+}
+for symbol in ksu_handle_execveat ksu_handle_faccessat ksu_handle_vfs_read ksu_handle_stat ksu_handle_sys_reboot; do
   require_symbol "$symbol"
 done
 if test "$ENABLE_SUSFS" = true; then

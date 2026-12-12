@@ -7,25 +7,21 @@ git -C "$source_dir" fetch --no-tags --depth=1 "$KERNELPATCH_REPOSITORY" "$KERNE
 git -C "$source_dir" checkout --detach FETCH_HEAD
 test "$(git -C "$source_dir" rev-parse HEAD)" = "$KERNELPATCH_COMMIT"
 
-return_patch=patches/kernelpatch-arm64-paging-return.patch
-git -C "$source_dir" apply --check --whitespace=error-all "$BUILD_ROOT/$return_patch"
-git -C "$source_dir" apply --whitespace=error-all "$BUILD_ROOT/$return_patch"
-git -C "$source_dir" diff --check
-sha256sum "$return_patch" >> audit/patches.sha256
-
 sukisu_header=kernel_experiment/drivers/kernelsu/extension/kpm/bridge.h
 kernelpatch_header="$source_dir/kernel/patch/sukisu/supercall.h"
 for definition in SUKISU_KPM_ABI_VERSION SUKISU_KPM_SUPERCALL_MAGIC SUKISU_KPM_SUPERCALL_MAGIC2 SUKISU_KPM_SUPERCALL_MAGIC3; do
   grep -Fqx "$(grep -E "^#define $definition " "$sukisu_header")" "$kernelpatch_header"
 done
 
-export SOURCE_DATE_EPOCH="$(git -C "$source_dir" show -s --format=%ct HEAD)"
-make -C "$source_dir/kernel" -j"$BUILD_JOBS" "TARGET_COMPILE=$KERNELPATCH_CROSS_PREFIX" kpimg
-make -C "$source_dir/tools" -j"$BUILD_JOBS" CC=gcc kptools
+release="${KERNELPATCH_REPOSITORY%.git}/releases/download/$KERNELPATCH_RELEASE"
+payload="$source_dir/kpimg"
+tools="$source_dir/kptools-linux"
+curl -fsSL --retry 3 "$release/kpimg" -o "$payload"
+curl -fsSL --retry 3 "$release/kptools-linux" -o "$tools"
+printf '%s  %s\n' "$KPIMG_SHA256" "$payload" "$KPTOOLS_SHA256" "$tools" | sha256sum -c -
+chmod +x "$tools"
 
 image="kernel_experiment/$SELECTED_OUT/arch/arm64/boot/Image"
-tools="$source_dir/tools/kptools"
-payload="$source_dir/kernel/kpimg"
 patched="$image.kpm"
 grep -Eq '[[:space:]]__arm64_sys_truncate(\.cfi(_jt)?)?$' "kernel_experiment/$SELECTED_OUT/System.map"
 sha256sum "$image" | awk '{print $1 "  unpatched-Image"}' > audit/kernelpatch.sha256
