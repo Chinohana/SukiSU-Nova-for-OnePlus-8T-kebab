@@ -11,17 +11,15 @@
 | 设备 | OnePlus 8T，代号 kebab；已测试 KB2000 |
 | 系统 | LineageOS 24.0，Android 17 |
 | 内核 | LineageOS 4.19 |
-| 源码固定版本 | SukiSU Nova builtin，驱动版本 35136，SUSFS v2.4.0 |
-| 编译器 | Android Clang r614150，构建 16836431 |
+| 当前源码 | SukiSU Nova builtin，驱动版本 35138，SUSFS v2.4.0 |
+| 编译器 | Android Clang 23.0.1（r614150，构建 16836431） |
 | 当前正式版 | [v2026.12.05-ksu35136-kpm](https://github.com/Chinohana/SukiSU-Nova-for-OnePlus-8T-kebab/releases/tag/v2026.12.05-ksu35136-kpm) |
 
-2026 年 11 月 16 日的 Nova 30000 发行版通过本地构建和 15 项真机检查。构建输入和产物哈希见[上游同步记录](docs/UPSTREAMS-20261116.md)。该发行版关闭 KPM。
-
-35136 完整版通过本地构建和 16 项真机检查，包括 KPM 模块加载和卸载。源码与 Manager 版本见[2026-12-04 上游同步记录](docs/UPSTREAMS-20261204.md)。
+2026 年 12 月 12 日，35138 完整版候选包在 KB2000 上通过全部 16 项真机检查，包括 KPM 模块加载和卸载。驱动和 Manager 的版本选择见[上游同步记录](docs/UPSTREAMS-20261209.md)。
 
 ## KPM
 
-项目正式支持 KPM。维护者的本地完整构建默认启用 KPM，使用固定版本的 SukiSU KernelPatch 和 Arm GNU 15.3.Rel2 构建加载器。安装包名称带有 `KPM`。
+完整版默认启用 KPM，安装包名称带有 `KPM`。从 35138 起，构建脚本直接使用 [SukiSU KernelPatch 0.14.0](https://github.com/SukiSU-Nova/SukiSU_KernelPatch_patch/releases/tag/0.14.0) 发布的 `kpimg` 和 `kptools-linux`，按[构建配置](config/build-pins.env)逐一校验 SHA-256。该版本未应用本地 KernelPatch 补丁。
 
 SukiSU 41176 KPM 内核已在 KB2000 上验证。hello 模块连续 25 次加载、查询和卸载，AWDL 探针连续 25 次挂接和撤除 WLAN 回调。基于 KPM 的 AirDrop 模块也完成了与 iPhone 的双向文件传输。Nova 30000 KPM 版本已通过维护者确认的 16 项真机检查，包括 KPM 加载和卸载。
 
@@ -49,12 +47,20 @@ AnyKernel3 替换 boot 内的内核并保留 ramdisk。临时启动需要从当�
 
 ## 已知问题
 
+### 为什么沿用 Clang 23
+
+在 OnePlus 8T（KB2000）上，用 Android Clang 24.0.1（r639965）编译的 Linux 4.19.325 内核可以启动。给同一份内核注入 SukiSU KernelPatch 0.14.0 后，手机卡在启动画面，需要手动强制关机。换用 Clang 23.0.1 编译内核，配合同一套 KernelPatch 发布附件，Android 能正常启动。
+
+排查时，跳过 `invoke_syscall` 的符号后缀查找可以恢复启动。具体卡死原因仍待确认。项目暂缓升级到 Clang 24，继续用 Clang 23 构建。等上游提供修复后，再在 8T 上复测启动和 KPM 功能，通过后再考虑升级。[KernelPatch #362](https://github.com/bmax121/KernelPatch/issues/362)
+
+### TA Enhanced 与软重启
+
 TA Enhanced v5.53.1 会停止 LineageOS 充电 HAL，导致软重启卡在启动阶段。移除模块中的停服务代码后，两次软重启通过。详见 [TA Enhanced #46](https://github.com/Enginex0/tricky-addon-enhanced/issues/46)。
 
 ## 上游项目
 
 - [SukiSU Nova](https://github.com/SukiSU-Nova/SukiSU-Nova)
-- [SukiSU KernelPatch](https://github.com/SukiSU-Ultra/SukiSU_KernelPatch_patch)
+- [SukiSU KernelPatch](https://github.com/SukiSU-Nova/SukiSU_KernelPatch_patch)
 - [SUSFS4KSU](https://gitlab.com/simonpunk/susfs4ksu)
 - [AnyKernel3](https://github.com/osm0sis/AnyKernel3)
 - [LineageOS OnePlus SM8250 kernel](https://github.com/LineageOS/android_kernel_oneplus_sm8250)
