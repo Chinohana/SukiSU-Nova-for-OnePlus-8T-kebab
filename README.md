@@ -49,9 +49,41 @@ AnyKernel3 替换 boot 内的内核并保留 ramdisk。临时启动需要从当�
 
 ### 为什么沿用 Clang 23
 
-在 OnePlus 8T（KB2000）上，用 Android Clang 24.0.1（r639965）编译的 Linux 4.19.325 内核可以启动。给同一份内核注入 SukiSU KernelPatch 0.14.0 后，手机卡在启动画面，需要手动强制关机。换用 Clang 23.0.1 编译内核，配合同一套 KernelPatch 发布附件，Android 能正常启动。
+Nova 35138 继续使用 Android Clang 23.0.1（`r614150`）。在 OnePlus 8T（KB2000）上，换用 Clang 24.0.1（`r639965`）编译 Linux 4.19.325 后，带 KPM 的内核卡在启动画面。手机超过两分钟没有重新连接 ADB，最后需要手动强制关机。
 
-排查时，跳过 `invoke_syscall` 的符号后缀查找可以恢复启动。具体卡死原因仍待确认。项目暂缓升级到 Clang 24，继续用 Clang 23 构建。等上游提供修复后，再在 8T 上复测启动和 KPM 功能，通过后再考虑升级。[KernelPatch #362](https://github.com/bmax121/KernelPatch/issues/362)
+我们用 SukiSU KernelPatch 0.14.0 发布的同一套 `kpimg` 和 `kptools-linux` 做了对照。下表中的 Clang 版本指编译 Linux 内核的工具链。
+
+| 内核 | KernelPatch | 真机结果 |
+| --- | --- | --- |
+| Clang 23 | 官方发布附件 | Android 完成启动，内核日志中的 KP 编译时间与附件一致 |
+| Clang 24 | 未注入 | 约 23 秒后 ADB 上线，Android 完成启动 |
+| Clang 24 | 官方发布附件 | Fastboot 报告启动成功，随后手机卡死 |
+
+两次 Clang 24 测试用的原始 `Image` 的 SHA-256 相同，打包所用的底包不同。下面的定位实验使用单独编译的诊断镜像。
+
+#### 启动卡在哪一步
+
+KernelPatch 初始化系统调用分发器时，先按完整名称查找 `invoke_syscall`。如果找不到，就调用 `kallsyms_on_each_symbol()` 遍历符号表，逐个检查编译器是否给函数名加了后缀。我们离线检查了两份内核的符号表，Clang 23 和 24 都找不到这个函数的原名或带后缀的名字。两者都会走到遍历这一步。
+
+在 Clang 24 上，只跳过这一次后缀查找，后续的 `resolve_struct()` 就能继续执行，手机也能开机。保留查找、让初始化在 `resolve_struct()` 之前返回，手机仍会卡死。接着我们保留遍历，逐步减少回调执行的操作。
+
+| 回调执行的操作 | 真机结果 |
+| --- | --- |
+| 收到第一个符号就停止遍历 | 能开机 |
+| 每次直接返回，继续遍历 | 走完 218,750 个内置符号和末尾的模块遍历，能开机 |
+| 执行后缀比较，丢弃比较结果 | 卡死 |
+| 只读内核传入的当前符号名的首字节 | 能开机 |
+| 只读 KernelPatch 中待查字符串 `invoke_syscall` 的首字节 | 卡死 |
+
+回调每次收到的符号名在内核栈上，待查字符串则在 KernelPatch 映像里。我们又分别试读了映像内的两个位置。读偏移 `0x3fa8`（回调入口）的字节能开机，读 `0xeb80`（待查字符串）的字节会卡死。
+
+#### 为什么没有采用本地补丁
+
+把待查字符串提前复制到栈上，让回调读取副本，Clang 24 就能启动。但重新编译也改变了栈帧和字符串的位置。两次实验读到的是相同的字符串内容，实际地址已经变化。我们还没拿到卡死时的异常寄存器记录，无法确定 CPU 是否在那条读取指令上触发了异常。
+
+另一次能开机的诊断构建中，抽查的四个页表项权限相同。故障发生时的映射仍然未知。我们也单独回移了上游 12 月 10 日的页表修复，两次临时启动后，系统运行的都是槽内原有的 Clang 23 内核。两次都没能确认 Clang 24 启动成功。[上游页表修复](https://github.com/bmax121/KernelPatch/commit/7033bbc7d3758bebf202f22e6ae6efab2323ed8c)
+
+因此，35138 沿用已通过真机验收的 Clang 23 和原版 SukiSU KernelPatch 发布附件。等上游提供相关修复后，我们会在 8T 上复测 Clang 24 的多次启动和 KPM 加载、卸载，再决定是否升级。[KernelPatch #362](https://github.com/bmax121/KernelPatch/issues/362)
 
 ### TA Enhanced 与软重启
 
