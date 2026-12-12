@@ -12,6 +12,8 @@ Forgejo `builtin` 分支头仍为 `ff3502b14d701d4151d8d77caa8360ceca1a1967`。[
 
 SUSFS `gki-android14-6.1` 参考从 `662d50f09ab71ff570279ee8869460b703b74ed3` 前进六个提交到 `84b95fd9aa1e653a8a876ccfb7ef47cff4e47586`，版本仍为 v2.4.0。4.19 兼容补丁移植了 `sucompat` 的凭据引用泄漏修复。上游 6.1 的符号过滤改动仅随参考 pin 记录。[SUSFS 差异](https://gitlab.com/simonpunk/susfs4ksu/-/compare/662d50f09ab71ff570279ee8869460b703b74ed3...84b95fd9aa1e653a8a876ccfb7ef47cff4e47586) · [凭据修复](https://gitlab.com/simonpunk/susfs4ksu/-/commit/daa2430319f8b047020d2537e17cd6c4379351c2)
 
-AOSP Linux x86-64 Clang 从 `r614150`（构建 `16836431`）更新到 `r639965`（Clang `24.0.1`，构建 `17033917`）。归档固定在 `main-kernel` 的 `703bc5fef3795e1164b8b82f1972833402fd0a9c`。Android NDK 继续使用正式版 r30（`30.0.16248370`）。[AOSP Clang](https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+/703bc5fef3795e1164b8b82f1972833402fd0a9c/clang-r639965/) · [NDK 下载](https://developer.android.com/ndk/downloads/)
+本次沿用 Android Clang 23.0.1（`r614150`，构建 `16836431`）。在 OnePlus 8T 上，同一套 SukiSU KernelPatch 0.14.0 发布附件配合 Clang 23 内核能进入系统，配合 Clang 24 内核时卡在启动画面。[启动记录](https://github.com/bmax121/KernelPatch/issues/362)
 
-LineageOS `lineage-24.0`、AnyKernel3、KernelPatch 和 SM8250 参考分支头均与现有 pin 一致。
+构建时校验 [0.14.0 发布页](https://github.com/SukiSU-Nova/SukiSU_KernelPatch_patch/releases/tag/0.14.0) 的 `kpimg` 和 `kptools-linux` 两个文件的 SHA-256。`KERNELPATCH_COMMIT` 指向发布标签，用于核对 KPM 接口头文件。附件的实际构建提交尚未确认。
+
+LineageOS `lineage-24.0`、AnyKernel3 和 SM8250 参考分支头均与现有 pin 一致。
