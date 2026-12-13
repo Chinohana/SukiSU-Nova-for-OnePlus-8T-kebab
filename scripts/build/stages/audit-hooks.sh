@@ -22,7 +22,7 @@ for tree in kernel_baseline kernel_experiment; do
     "$tree/KernelSU/kernel/feature/mount_hide.c"
   python3 "$BUILD_ROOT/scripts/test-manager-crown.py" \
     "$tree/KernelSU/kernel/manager/throne_tracker.c"
-  grep -Fq '#define KERNEL_SU_UAPI_VERSION 6' \
+  grep -Fxq '#define KERNEL_SU_UAPI_VERSION 7' \
     "$tree/KernelSU/kernel/include/uapi/supercall.h"
   grep -Fq "#define KSU_IOCTL_EXTENSION" \
     "$tree/KernelSU/kernel/include/uapi/extension.h"
