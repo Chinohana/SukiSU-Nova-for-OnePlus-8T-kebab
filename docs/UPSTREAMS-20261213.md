@@ -8,6 +8,6 @@ Forgejo 正式版 `v3.0.0-r1` 仍为 `35058`，源码是 `39feda0cf136951f8908cb
 
 ## 内核依赖
 
-Forgejo `builtin` 由 `ff3502b14d701d4151d8d77caa8360ceca1a1967` 前进两个提交至 `5803ed42d1076c18fd4a9a2f8affa24a5fd0876a`。上游增加了 UID 策略快照和变更通知，并按 `avc_has_perm()` 的实际声明识别 SELinux 接口。现有 4.19 和 SELinux hide 补丁均能应用到新提交。[builtin 差异](https://git.zako.shirkneko.top:20004/shirkneko/SukiSU/compare/ff3502b14d701d4151d8d77caa8360ceca1a1967...5803ed42d1076c18fd4a9a2f8affa24a5fd0876a)
+Forgejo `builtin` 由 `ff3502b14d701d4151d8d77caa8360ceca1a1967` 前进两个提交至 `5803ed42d1076c18fd4a9a2f8affa24a5fd0876a`。上游增加了 UID 策略快照和变更通知，将内核 UAPI 升至 7。构建审计随之检查版本 7。上游也改为按 `avc_has_perm()` 的实际声明识别 SELinux 接口。现有 4.19 和 SELinux hide 补丁均能应用到新提交。[builtin 差异](https://git.zako.shirkneko.top:20004/shirkneko/SukiSU/compare/ff3502b14d701d4151d8d77caa8360ceca1a1967...5803ed42d1076c18fd4a9a2f8affa24a5fd0876a)
 
 LineageOS `lineage-24.0`、SUSFS `gki-android14-6.1`、AnyKernel3、SM8250 参考分支和 KernelPatch 0.14.0 均与现有 pin 一致。内核沿用真机已验证的 Clang 23.0.1（`r614150`）和 Android NDK r30 正式版。Arm GNU 已发布 16.2.Rel1，当前构建直接使用 KernelPatch 0.14.0 的发布附件，无本地 Arm GNU 编译步骤。[Clang 24 启动记录](https://github.com/bmax121/KernelPatch/issues/362) · [Android NDK 下载页](https://developer.android.com/ndk/downloads/) · [Arm GNU 16.2.Rel1](https://gitlab.arm.com/tooling/gnu-toolchains-for-arm/-/packages/5371)
