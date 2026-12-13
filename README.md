@@ -11,11 +11,11 @@
 | 设备 | OnePlus 8T，代号 kebab；已测试 KB2000 |
 | 系统 | LineageOS 24.0，Android 17 |
 | 内核 | LineageOS 4.19 |
-| 当前源码 | SukiSU Nova builtin，驱动版本 35138，SUSFS v2.4.0 |
+| 当前源码 | SukiSU Nova builtin，驱动版本 35189，SUSFS v2.4.0 |
 | 编译器 | Android Clang 23.0.1（r614150，构建 16836431） |
-| 当前正式版 | [v2026.12.12-ksu35138-kpm](https://github.com/Chinohana/SukiSU-Nova-for-OnePlus-8T-kebab/releases/tag/v2026.12.12-ksu35138-kpm) |
+| 当前正式版 | [v2026.12.13-ksu35189-kpm](https://github.com/Chinohana/SukiSU-Nova-for-OnePlus-8T-kebab/releases/tag/v2026.12.13-ksu35189-kpm) |
 
-2026 年 12 月 12 日，35138 完整版候选包在 KB2000 上通过全部 16 项真机检查，包括 KPM 模块加载和卸载。驱动和 Manager 的版本选择见[上游同步记录](docs/UPSTREAMS-20261209.md)。
+2026 年 12 月 13 日，35189 完整版在 KB2000 上通过全部 16 项真机检查，包括 KPM 模块加载和卸载。驱动和 Manager 的版本选择见[上游同步记录](docs/UPSTREAMS-20261213.md)。
 
 ## KPM
 
