@@ -2,7 +2,7 @@
 
 为 OnePlus 8T（kebab）的 LineageOS 24.0 构建 Linux 4.19 内核，集成 SukiSU Nova、SUSFS 和 SELinux hide。
 
-[下载正式版本](https://github.com/Chinohana/SukiSU-Nova-for-OnePlus-8T-kebab/releases/latest) · [本地构建](docs/LOCAL-BUILD.md) · [自定义构建](docs/CUSTOM-BUILD.md) · [文档目录](docs/README.md)
+[下载 35192 内核 ZIP](https://github.com/Chinohana/SukiSU-Nova-for-OnePlus-8T-kebab/releases/download/v2026.12.15-ksu35192-kpm/SukiSU-Nova-OnePlus8T-LOS24.0-35192-AnyKernel3.zip) · [本地构建](docs/LOCAL-BUILD.md) · [自定义构建](docs/CUSTOM-BUILD.md) · [文档目录](docs/README.md)
 
 ## 设备与版本
 
@@ -11,24 +11,26 @@
 | 设备 | OnePlus 8T，代号 kebab；已测试 KB2000 |
 | 系统 | LineageOS 24.0，Android 17 |
 | 内核 | LineageOS 4.19 |
-| 当前源码 | SukiSU Nova builtin，驱动版本 35189，SUSFS v2.4.0 |
+| 当前源码 | SukiSU Nova builtin，驱动版本 35192，SUSFS v2.4.0 |
 | 编译器 | Android Clang 23.0.1（r614150，构建 16836431） |
-| 当前正式版 | [v2026.12.13-ksu35189-kpm](https://github.com/Chinohana/SukiSU-Nova-for-OnePlus-8T-kebab/releases/tag/v2026.12.13-ksu35189-kpm) |
+| 当前正式版 | [v2026.12.15-ksu35192-kpm](https://github.com/Chinohana/SukiSU-Nova-for-OnePlus-8T-kebab/releases/tag/v2026.12.15-ksu35192-kpm) |
 
-2026 年 12 月 13 日，35189 完整版在 KB2000 上通过全部 16 项真机检查，包括 KPM 模块加载和卸载。驱动和 Manager 的版本选择见[上游同步记录](docs/UPSTREAMS-20261213.md)。
+2026 年 12 月 15 日，35192 完整版在 KB2000 上通过全部 16 项真机检查，包括 KPM 模块加载和卸载。配套 Manager 来自 [SukiSU Nova 上游构建 616](https://git.zako.shirkneko.top:20004/shirkneko/SukiSU/actions/runs/616)。
 
 ## KPM
 
-完整版默认启用 KPM，安装包名称带有 `KPM`。从 35138 起，构建脚本直接使用 [SukiSU KernelPatch 0.14.0](https://github.com/SukiSU-Nova/SukiSU_KernelPatch_patch/releases/tag/0.14.0) 发布的 `kpimg` 和 `kptools-linux`，按[构建配置](config/build-pins.env)逐一校验 SHA-256。该版本未应用本地 KernelPatch 补丁。
+完整版默认启用 KPM。从 35138 起，构建脚本直接使用 [SukiSU KernelPatch 0.14.0](https://github.com/SukiSU-Nova/SukiSU_KernelPatch_patch/releases/tag/0.14.0) 发布的 `kpimg` 和 `kptools-linux`，按[构建配置](config/build-pins.env)逐一校验 SHA-256。该版本未应用本地 KernelPatch 补丁。
 
 SukiSU 41176 KPM 内核已在 KB2000 上验证。hello 模块连续 25 次加载、查询和卸载，AWDL 探针连续 25 次挂接和撤除 WLAN 回调。基于 KPM 的 AirDrop 模块也完成了与 iPhone 的双向文件传输。Nova 30000 KPM 版本已通过维护者确认的 16 项真机检查，包括 KPM 加载和卸载。
 
 ## 下载与安装
 
-从 [Release 页面](https://github.com/Chinohana/SukiSU-Nova-for-OnePlus-8T-kebab/releases/latest)下载内核 ZIP，配套 Manager 从发布说明中的上游链接获取。用 PowerShell 计算 ZIP 的 SHA-256，与发布说明中的校验值核对。
+[下载内核 ZIP](https://github.com/Chinohana/SukiSU-Nova-for-OnePlus-8T-kebab/releases/download/v2026.12.15-ksu35192-kpm/SukiSU-Nova-OnePlus8T-LOS24.0-35192-AnyKernel3.zip) · [下载上游 Manager 35192（arm64-v8a）](https://codeberg.org/zako_nya/SukiSU/releases/download/manager-ci/SukiSU_Nova_v3.0.0-r1_35192-arm64-v8a-release.apk) · [发布说明](https://github.com/Chinohana/SukiSU-Nova-for-OnePlus-8T-kebab/releases/tag/v2026.12.15-ksu35192-kpm)
+
+内核 ZIP 的 SHA-256 为 `312d28e8702b85b980a61408ef630592d87a3a0b86e50da57ed94ebb8ac8ecef`。在下载目录中运行以下 PowerShell 命令，确认结果一致后再安装。
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath '.\下载的内核包.zip'
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\SukiSU-Nova-OnePlus8T-LOS24.0-35192-AnyKernel3.zip'
 ```
 
 操作前解锁 Bootloader，备份 `boot_a` 和 `boot_b`，保存哈希，记录活动槽位及 Fastboot 恢复方法。
