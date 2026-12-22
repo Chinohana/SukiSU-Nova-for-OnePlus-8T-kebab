@@ -51,7 +51,7 @@ index 6c673a8b..99873c7f 100644
              struct file *file;
  
 diff --git a/kernel/kbuild-config/version.mk b/kernel/kbuild-config/version.mk
-index 7c7d9cd9..f1d28078 100644
+index 9d0e0d7f..f1d28078 100644
 --- a/kernel/kbuild-config/version.mk
 +++ b/kernel/kbuild-config/version.mk
 @@ -3,36 +3,10 @@
@@ -81,7 +81,7 @@ index 7c7d9cd9..f1d28078 100644
 -
 -$(shell cd $(KSU_SRC) 2>/dev/null && [ -f ../.git/shallow ] && $(GIT_BIN) fetch --unshallow 2>/dev/null)
 -
--RELEASE_API_BASE := https://git.zako.shirkneko.top:20004/api/v1/repos/$(REPO_OWNER)/$(REPO_NAME)
+-RELEASE_API_BASE := https://git.nya.shirkneko.top:20003/api/v1/repos/$(REPO_OWNER)/$(REPO_NAME)
 -KSU_RELEASE_VER  := $(shell $(CURL_BIN) -s "$(RELEASE_API_BASE)/releases/latest" 2>/dev/null | grep -o '"tag_name":"[^"]*"' | head -1 | cut -d'"' -f4 | sed 's/^v//')
 -RELEASE_COMMITS  := $(shell $(CURL_BIN) -s -D - -o /dev/null "$(RELEASE_API_BASE)/commits?sha=$(REPO_BRANCH)&limit=1" 2>/dev/null | tr -d '\r' | sed -n 's/^[Xx]-[Tt]otal-[Cc]ount:[[:space:]]*\([0-9]*\).*/\1/p')
 -LOCAL_COUNT     := $(if $(RELEASE_COMMITS),$(RELEASE_COMMITS),$(git_commit_count))
@@ -89,9 +89,9 @@ index 7c7d9cd9..f1d28078 100644
 -VERSION_TAG     := $(or $(KSU_RELEASE_VER),$(git_latest_tag),3.0.0)
 -KSU_VERSION_FULL := $(if $(call git_short_sha),v$(VERSION_TAG)-$(call git_short_sha)@$(call git_branch),v$(VERSION_TAG)-$(REPO_NAME)-unknown@unknown)
 +REPO_NAME := SukiSU
-+KSU_VERSION ?= 35201
++KSU_VERSION ?= 35204
 +KSU_SOURCE_SHA := $(shell git -C "$(MDIR)" rev-parse --short=8 HEAD)
-+KSU_VERSION_FULL := v3.0.0-r1-$(KSU_SOURCE_SHA)@builtin
++KSU_VERSION_FULL := v3.0.1-$(KSU_SOURCE_SHA)@builtin
  $(info -- $(REPO_NAME) version: $(KSU_VERSION) [$(KSU_VERSION_FULL)])
  
  CFLAGS_core/init.o += -DKSU_VERSION=$(KSU_VERSION)
